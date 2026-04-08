@@ -26,7 +26,7 @@
                                 <img alt="#" src="https://ui-avatars.com/api/?name=<?= $_SESSION['user']['full_name'] ?>" class="img-fluid rounded-circle header-user me-2 header-user"> Hi <?= $_SESSION['user']['full_name'] ?>
                             </a>
                             <div class="dropdown-menu dropdown-menu-right">
-                                <a class="dropdown-item" href="profile.html">My account</a>
+                                <a class="dropdown-item" href="/profile">My account</a>
                                 <a class="dropdown-item" href="faq.html">Delivery support</a>
                                 <a class="dropdown-item" href="contact-us.html">Contant us</a>
                                 <a class="dropdown-item" href="terms.html">Term of use</a>

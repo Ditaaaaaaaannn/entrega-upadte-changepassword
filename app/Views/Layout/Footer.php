@@ -40,7 +40,7 @@
                         <li> <a href="login.html" class="text-muted"> User Login </a></li>
                         <li> <a href="signup.html" class="text-muted"> User register </a></li>
                         <li> <a href="forgot_password.html" class="text-muted"> Forgot Password </a></li>
-                        <li> <a href="profile.html" class="text-muted"> Account Setting </a></li>
+                        <li> <a href="/profile" class="text-muted"> Account Setting </a></li>
                     </ul>
                 </aside>
                 <aside class="col-sm-3  col-md-2 text-white">
