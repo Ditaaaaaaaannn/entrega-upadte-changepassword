@@ -25,6 +25,8 @@ class Router
         Router::add('/otp', fn() => Router::render('OTP'));
         Router::add('/otp/otp', fn() => (new UsersController())->verifyOtp(), 'POST');
         Router::add('/profile', fn() => Router::render('Profile'));
+        Router::add('/profile/update', fn() => (new UsersController())->updateProfile());
+        Router::add('/profile/change-password', fn() => (new UsersController())->changePassword());
         Router::add('/logout', fn() => (new UsersController())->logout());
         Router::run();
     }

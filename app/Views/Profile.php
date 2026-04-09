@@ -92,15 +92,17 @@ $this->insert('Layout/Header');
                     <h5 class="mb-4">My account</h5>
                     <div id="edit_profile">
                         <div>
-                            <form action="my_account.html">
+                            <form action="/profile/update" method="POST">
                                 <div class="form-group mb-3">
                                     <label class="pb-1">Full Name</label>
-                                    <input type="text" class="form-control" value="<?= $_SESSION['user']['full_name'] ?>">
+                                    <input type="text" name="fullname" class="form-control" value="<?= $_SESSION['user']['full_name'] ?? '' ?>">
                                 </div>
+
                                 <div class="form-group mb-3">
                                     <label class="pb-1">Mobile Number</label>
                                     <input type="number" class="form-control" value="<?= $_SESSION['user']['mobile_number'] ?>" disabled>
                                 </div>
+
                                 <div class="text-center">
                                     <button type="submit" class="btn btn-primary w-100">Save Changes</button>
                                 </div>
@@ -108,8 +110,10 @@ $this->insert('Layout/Header');
                         </div>
                         <div class="additional">
                             <div class="change_password my-3">
-                                <a href="forgot_password.html" class="p-3 border rounded bg-white btn d-flex align-items-center">Change Password
-                                    <i class="feather-arrow-right ms-auto"></i></a>
+                                <a href="#" data-bs-toggle="modal" data-bs-target="#changePasswordModal" class="p-3 border rounded bg-white btn d-flex align-items-center">
+                                    Change Password
+                                    <i class="feather-arrow-right ms-auto"></i>
+                                </a>
                             </div>
                             <div class="deactivate_account">
                                 <a href="forgot_password.html" class="p-3 border rounded bg-white btn d-flex align-items-center">Deactivate Account
@@ -122,6 +126,39 @@ $this->insert('Layout/Header');
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="changePasswordModal" tabindex="-1" aria-hidden="true" style="z-index: 9999;">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Change Password</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="/profile/change-password" method="POST">
+                <div class="modal-body">
+                    <div class="form-group mb-3">
+                        <label class="pb-1">Current Password</label>
+                        <input type="password" name="current_password" class="form-control" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="pb-1">New Password</label>
+                        <input type="password" name="new_password" class="form-control" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="pb-1">Confirm New Password</label>
+                        <input type="password" name="confirm_password" class="form-control" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-orange">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
 
 <?php
 $this->insert('Layout/Footer');

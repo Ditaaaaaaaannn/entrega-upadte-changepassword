@@ -160,6 +160,79 @@ class UsersController
         }
     }
 
+    public function updateProfile()
+    {
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $validate = new Validator($_POST);
+
+            // Validation rules
+            $validate->rule('required', 'fullname')
+                ->rule('lengthMin', 'fullname', 3);
+
+            if ($validate->fails()) {
+                $_SESSION['danger'] = $validate->errors();
+                header("Location: /profile");
+                exit;
+            }
+
+            $newName = $_POST['fullname'];
+            $userId = $_SESSION['user']['id'];
+
+            // Call the model to update the DB
+            $success = $this->UsersModel->updateFullName($userId, $newName);
+
+            if ($success) {
+                // Update the session so the UI shows the new name immediately
+                $_SESSION['user']['full_name'] = $newName;
+                $_SESSION['success'][] = "Profile updated successfully!";
+            } else {
+                $_SESSION['danger'][] = "Failed to update profile.";
+            }
+
+            header("Location: /profile");
+            exit;
+        }
+    }
+    public function changePassword()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $currentPw = $_POST['current_password'];
+            $newPw = $_POST['new_password'];
+            $confirmPw = $_POST['confirm_password'];
+            $userId = $_SESSION['user']['id'];
+
+            // 1. Get user data from DB to check current password
+            $user = $this->UsersModel->findByMobileNumber($_SESSION['user']['mobile_number']);
+
+            // 2. Verify current password (MD5 check)
+            if (md5($currentPw) !== $user['password']) {
+                $_SESSION['danger'][] = "Current password is incorrect.";
+                header("Location: /profile");
+                exit;
+            }
+
+            // 3. Check if new passwords match
+            if ($newPw !== $confirmPw) {
+                $_SESSION['danger'][] = "New passwords do not match.";
+                header("Location: /profile");
+                exit;
+            }
+
+            // 4. Update
+            if ($this->UsersModel->updatePassword($userId, md5($newPw))) {
+                $_SESSION['success'][] = "Password changed successfully!";
+            } else {
+                $_SESSION['danger'][] = "Failed to update password.";
+            }
+
+            header("Location: /profile");
+            exit;
+        }
+    }
+
+
+
     public function logout()
     {
         session_start();

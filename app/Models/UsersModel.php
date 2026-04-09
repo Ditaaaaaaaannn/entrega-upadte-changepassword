@@ -38,4 +38,19 @@ class UsersModel
         $stmt->bindParam(':mobileNumber', $mobileNumber);
         return $stmt->execute();
     }
+
+    public function updateFullName($id, $name)
+    {
+        $stmt = $this->db->prepare("UPDATE users_tbl SET full_name = :name WHERE id = :id");
+        $stmt->bindParam(':name', $name, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        return $stmt->execute();
+    }
+    public function updatePassword($id, $newPasswordHashed)
+    {
+        $stmt = $this->db->prepare("UPDATE users_tbl SET password = :password WHERE id = :id");
+        $stmt->bindParam(':password', $newPasswordHashed);
+        $stmt->bindParam(':id', $id);
+        return $stmt->execute();
+    }
 }
